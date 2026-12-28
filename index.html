@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sardinian Route</title>
+<meta name="description" content="La carta dei fondali per chi pesca in Sardegna">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c2f4e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sardinian Route"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="i180.png"><link rel="icon" href="i192.png">
+<style>
+html,body{margin:0;min-height:100%;background:#0c2f4e}
+body{font:17px/1.45 system-ui,-apple-system,sans-serif;color:#fff3dc;box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main{width:100%;max-width:430px;text-align:center}[hidden]{display:none!important}
+#lg{width:116px;height:116px;border-radius:23%;box-shadow:0 8px 30px #0007}h1{margin:16px 0 0;font-size:34px;line-height:1.1;letter-spacing:-.5px}h2{margin:22px 0 0;font-size:22px;line-height:1.25}p{margin:10px 0 0;color:#cfe0ea}
+ol{margin:18px 0 0;padding:0;list-style:none;text-align:left}li{display:flex;gap:13px;align-items:center;padding:12px 0;border-top:1px solid #ffffff26;color:#fff}li>i{flex:none;width:32px;height:32px;border-radius:50%;background:#ff6a3d;color:#1f0c04;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}li svg{flex:none;width:28px;height:28px;margin-left:auto;fill:none;stroke:#8fd4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{display:block;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:12px;background:#ff6a3d;color:#1f0c04;font:700 18px system-ui,-apple-system,sans-serif}button.v{background:none;border:1.5px solid #cfe0ea;color:#fff3dc;margin-top:11px}button:focus-visible{outline:3px solid #f5b83d;outline-offset:2px}
+#ba{height:14px;margin-top:22px;border-radius:7px;background:#ffffff26;overflow:hidden}#ba b{display:block;height:100%;width:0;background:#ff6a3d}#pc{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}.av{padding:11px 13px;border-radius:10px;background:#ffffff14;font-size:15.5px;text-align:left;color:#fff3dc}
+</style></head><body><main>
+<img id="lg" src="i192.png" alt=""><h1>Sardinian Route</h1>
+<section id="inst" hidden><h2>Aggiungila alla schermata Home</h2><p>Così si apre come un'app e funziona anche senza campo.</p>
+<ol><li><i>1</i><span>Tocca <b>Condividi</b>. Se non lo vedi, tocca prima i tre puntini <b>•••</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></li>
+<li><i>2</i><span>Scorri e scegli <b>Aggiungi alla schermata Home</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li>
+<li><i>3</i><span>Premi <b>Aggiungi</b>. Se vedi “Apri come app web”, lascialo acceso</span></li>
+<li><i>4</i><span>Apri <b>Sardinian Route</b> dalla schermata Home e registrati lì</span></li></ol>
+<p class="av">Hai aperto il link da Telegram e non trovi queste voci? Apri la pagina in <b>Safari</b>.</p></section>
+<section id="altro" hidden><h2>Versione per iPhone</h2><p id="alt"></p><button id="cont" class="v">Continua nel browser</button></section>
+<section id="sca" hidden><h2 id="st">Scarica la mappa</h2><p id="sp"></p><div id="ba" hidden><b></b></div><p id="pc" hidden aria-live="polite"></p><button id="ok">Scarica</button><button id="no" class="v" hidden>Più tardi</button></section>
+<section id="err" hidden><p class="av" id="et"></p></section>
+</main><script>
+(()=>{const $=i=>document.getElementById(i),BASE=new URL('./',location.href.split(/[?#]/)[0]).href,q=new URLSearchParams(location.search);
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,casa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,mb=n=>(n/1048576).toFixed(n<1e7?1:0).replace('.',',')+' MB';
+const mostra=i=>['inst','altro','sca','err'].forEach(k=>$(k).hidden=k!==i),guasto=t=>{mostra('err');$('et').textContent=t};
+const stato=async()=>{const r=await(await caches.open('stato')).match(BASE+'_attiva');return r?r.json():null};
+const elenco=async ms=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch('versione.json?'+Date.now(),{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('sito');return await r.json()}finally{clearTimeout(t)}};
+const vai=()=>location.replace('app.html');
+const fatto=async p=>{if(!await caches.has('p-'+p.h))return false;const c=await caches.open('p-'+p.h);return!!await c.match(BASE+'_ok')&&(await c.keys()).length===p.file.length+1};
+const manca=async e=>{const v=[];for(const p of e.pacchi)if(!await fatto(p))v.push(p);return v};
+async function pacco(p,passo){const r=await fetch('p_'+p.h+'.bin',{cache:'no-store'});if(!r.ok)throw Error('sito');const b=new Uint8Array(p.n);let k=0;
+ if(r.body&&r.body.getReader){const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;if(k+value.length>p.n)throw Error('sito');b.set(value,k);k+=value.length;passo(k)}}else{const t=new Uint8Array(await r.arrayBuffer());if(t.length!==p.n)throw Error('sito');b.set(t);k=t.length;passo(k)}
+ const s=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(k!==p.n||s!==p.sha)throw Error('sito');
+ await caches.delete('p-'+p.h);const c=await caches.open('p-'+p.h);for(const[f,i,n,t,z]of p.file){let d=new Blob([b.subarray(i,i+n)],{type:t});if(z)d=await new Response(d.stream().pipeThrough(new DecompressionStream('gzip'))).blob();await c.put(BASE+f,new Response(d,{headers:{'Content-Type':t,'Content-Length':String(d.size)}}))}await c.put(BASE+'_ok',new Response('1'))}
+async function scarica(e){let luce=null;try{luce=await navigator.wakeLock.request('screen')}catch(x){}
+ $('ok').hidden=$('no').hidden=true;$('ba').hidden=$('pc').hidden=false;$('sp').textContent='Tieni aperta questa pagina fino alla fine.';
+ try{const v=await manca(e),tot=v.reduce((a,p)=>a+p.n,0);let f=0;const segna=k=>{const x=tot?(f+k)/tot:1;$('ba').firstChild.style.width=(x*100).toFixed(1)+'%';$('pc').textContent=mb(f+k)+' di '+mb(tot)};segna(0);
+  for(const p of v){for(let g=0;;g++)try{await pacco(p,segna);break}catch(x){if(x.name==='QuotaExceededError'||g>=2)throw x;await new Promise(s=>setTimeout(s,1500))}f+=p.n;segna(0)}
+  const dove={};for(const p of e.pacchi)for(const[n]of p.file)dove[n]=p.h;await(await caches.open('stato')).put(BASE+'_attiva',new Response(JSON.stringify({v:e.v,dove}),{headers:{'Content-Type':'application/json'}}));
+  for(const k of await caches.keys())if(k.startsWith('p-')&&!e.pacchi.some(p=>'p-'+p.h===k))await caches.delete(k);
+  if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist().catch(()=>{});vai()}
+ catch(x){$('ok').hidden=false;$('ok').textContent='Riprova';$('sp').textContent=x.name==='QuotaExceededError'?'Non c\'è abbastanza spazio sul telefono: libera almeno 200 MB e riprova.':'Lo scarico si è interrotto. Controlla la rete e riprova: riparto da dove eri arrivato.'}
+ finally{if(luce)luce.release().catch(()=>{})}}
+function chiedi(e,byte,agg){mostra('sca');$('st').textContent=agg?'C\'è un aggiornamento':q.has('ripara')?'Manca una parte della mappa':'Scarica la mappa';$('sp').textContent=(byte?'Sono '+mb(byte)+(byte>1e7?', meglio in Wi-Fi. ':'. '):'')+(agg?'I tuoi punti e le tue rotte restano.':'Si fa una volta sola: poi funziona anche senza campo.');$('ok').textContent=agg?'Aggiorna adesso':'Scarica';$('ok').onclick=()=>scarica(e);$('no').hidden=!agg;$('no').onclick=vai}
+async function avvia(){
+ if(!('serviceWorker'in navigator)||!window.caches||!window.isSecureContext||!window.DecompressionStream)return guasto('Questo browser non può usare l\'app. Apri il link in Safari, non in navigazione privata, con iOS aggiornato.');
+ let s=null;try{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(v=>{navigator.serviceWorker.addEventListener('controllerchange',v,{once:true});setTimeout(v,3000)});s=await stato()}catch(x){try{s=await stato()}catch(y){}if(!s)return guasto('Non riesco a preparare l\'app. Controlla la rete, poi chiudi e riapri.')}
+ const rip=q.has('ripara');let e=null;try{e=await elenco(s&&!rip?2000:20000)}catch(x){}
+ if(!e){if(s&&!rip)return vai();mostra('sca');$('st').textContent='Serve la rete';$('sp').textContent='La prima volta l\'app deve scaricare la mappa. Collegati a Internet e riprova.';$('ok').textContent='Riprova';$('ok').onclick=()=>location.reload();return}
+ if(s&&!rip&&s.v===e.v)return vai();const m=await manca(e),n=m.reduce((a,p)=>a+p.n,0);chiedi(e,n,!!s&&!rip)}
+if(iOS&&!casa)return mostra('inst');
+if(!iOS&&!casa&&!q.has('ripara')&&!sessionStorage.getItem('br')){mostra('altro');$('alt').textContent=/Android/.test(navigator.userAgent)?'Per Android usa l\'app che trovi nel canale Telegram: ha anche il collegamento allo strumento di bordo.':'Apri questo link sull\'iPhone, in Safari, per installare l\'app. Da qui puoi solo provarla.';$('cont').onclick=()=>{sessionStorage.setItem('br','1');mostra('');avvia()};return}
+avvia()})();
+</script></body></html>
